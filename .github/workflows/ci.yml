@@ -1,0 +1,24 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy onnx onnxruntime pytest && pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - run: ctest --test-dir build --output-on-failure
+      - run: python -m pytest -q
+      - name: train, export, mine, replay and gate on this machine
+        run: |
+          python -m fleet train
+          python -m fleet fleet --runs 100
+          python -m fleet replay --fresh 100
+          python -m fleet gate

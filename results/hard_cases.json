@@ -1,0 +1,527 @@
+{
+  "counts": {
+    "runs": 200,
+    "clean": 114,
+    "near_miss": 65,
+    "collision": 19,
+    "stall": 2
+  },
+  "cases": [
+    {
+      "seed": 20000,
+      "event": "near_miss",
+      "tick": 82,
+      "value": 0.051
+    },
+    {
+      "seed": 20002,
+      "event": "collision",
+      "tick": 184,
+      "value": -0.003
+    },
+    {
+      "seed": 20003,
+      "event": "near_miss",
+      "tick": 143,
+      "value": 0.051
+    },
+    {
+      "seed": 20004,
+      "event": "near_miss",
+      "tick": 65,
+      "value": 0.037
+    },
+    {
+      "seed": 20007,
+      "event": "collision",
+      "tick": 131,
+      "value": -0.001
+    },
+    {
+      "seed": 20008,
+      "event": "stall",
+      "tick": 108,
+      "value": 3.0
+    },
+    {
+      "seed": 20013,
+      "event": "near_miss",
+      "tick": 47,
+      "value": 0.039
+    },
+    {
+      "seed": 20014,
+      "event": "collision",
+      "tick": 52,
+      "value": -0.013
+    },
+    {
+      "seed": 20018,
+      "event": "near_miss",
+      "tick": 129,
+      "value": 0.05
+    },
+    {
+      "seed": 20020,
+      "event": "stall",
+      "tick": 62,
+      "value": 3.0
+    },
+    {
+      "seed": 20021,
+      "event": "near_miss",
+      "tick": 97,
+      "value": 0.106
+    },
+    {
+      "seed": 20023,
+      "event": "near_miss",
+      "tick": 63,
+      "value": 0.176
+    },
+    {
+      "seed": 20026,
+      "event": "near_miss",
+      "tick": 72,
+      "value": 0.237
+    },
+    {
+      "seed": 20029,
+      "event": "near_miss",
+      "tick": 108,
+      "value": 0.126
+    },
+    {
+      "seed": 20030,
+      "event": "near_miss",
+      "tick": 91,
+      "value": 0.281
+    },
+    {
+      "seed": 20033,
+      "event": "collision",
+      "tick": 110,
+      "value": -0.013
+    },
+    {
+      "seed": 20035,
+      "event": "near_miss",
+      "tick": 36,
+      "value": 0.109
+    },
+    {
+      "seed": 20036,
+      "event": "near_miss",
+      "tick": 145,
+      "value": 0.254
+    },
+    {
+      "seed": 20037,
+      "event": "near_miss",
+      "tick": 95,
+      "value": 0.169
+    },
+    {
+      "seed": 20041,
+      "event": "near_miss",
+      "tick": 80,
+      "value": 0.044
+    },
+    {
+      "seed": 20043,
+      "event": "collision",
+      "tick": 67,
+      "value": -0.013
+    },
+    {
+      "seed": 20046,
+      "event": "near_miss",
+      "tick": 88,
+      "value": 0.05
+    },
+    {
+      "seed": 20051,
+      "event": "near_miss",
+      "tick": 97,
+      "value": 0.051
+    },
+    {
+      "seed": 20052,
+      "event": "near_miss",
+      "tick": 86,
+      "value": 0.035
+    },
+    {
+      "seed": 20053,
+      "event": "near_miss",
+      "tick": 81,
+      "value": 0.05
+    },
+    {
+      "seed": 20055,
+      "event": "near_miss",
+      "tick": 105,
+      "value": 0.051
+    },
+    {
+      "seed": 20056,
+      "event": "collision",
+      "tick": 197,
+      "value": -0.029
+    },
+    {
+      "seed": 20059,
+      "event": "collision",
+      "tick": 169,
+      "value": -0.052
+    },
+    {
+      "seed": 20062,
+      "event": "collision",
+      "tick": 55,
+      "value": -0.017
+    },
+    {
+      "seed": 20063,
+      "event": "collision",
+      "tick": 140,
+      "value": -0.008
+    },
+    {
+      "seed": 20065,
+      "event": "near_miss",
+      "tick": 94,
+      "value": 0.017
+    },
+    {
+      "seed": 20072,
+      "event": "near_miss",
+      "tick": 71,
+      "value": 0.287
+    },
+    {
+      "seed": 20073,
+      "event": "near_miss",
+      "tick": 92,
+      "value": 0.143
+    },
+    {
+      "seed": 20078,
+      "event": "near_miss",
+      "tick": 76,
+      "value": 0.167
+    },
+    {
+      "seed": 20080,
+      "event": "collision",
+      "tick": 68,
+      "value": -0.045
+    },
+    {
+      "seed": 20081,
+      "event": "near_miss",
+      "tick": 78,
+      "value": 0.288
+    },
+    {
+      "seed": 20082,
+      "event": "near_miss",
+      "tick": 86,
+      "value": 0.051
+    },
+    {
+      "seed": 20084,
+      "event": "near_miss",
+      "tick": 29,
+      "value": 0.051
+    },
+    {
+      "seed": 20088,
+      "event": "near_miss",
+      "tick": 109,
+      "value": 0.186
+    },
+    {
+      "seed": 20090,
+      "event": "collision",
+      "tick": 208,
+      "value": -0.0
+    },
+    {
+      "seed": 20091,
+      "event": "near_miss",
+      "tick": 78,
+      "value": 0.294
+    },
+    {
+      "seed": 20094,
+      "event": "near_miss",
+      "tick": 131,
+      "value": 0.098
+    },
+    {
+      "seed": 20096,
+      "event": "near_miss",
+      "tick": 34,
+      "value": 0.051
+    },
+    {
+      "seed": 20100,
+      "event": "near_miss",
+      "tick": 30,
+      "value": 0.139
+    },
+    {
+      "seed": 20101,
+      "event": "near_miss",
+      "tick": 91,
+      "value": 0.065
+    },
+    {
+      "seed": 20103,
+      "event": "collision",
+      "tick": 159,
+      "value": -0.016
+    },
+    {
+      "seed": 20104,
+      "event": "near_miss",
+      "tick": 103,
+      "value": 0.148
+    },
+    {
+      "seed": 20106,
+      "event": "near_miss",
+      "tick": 46,
+      "value": 0.294
+    },
+    {
+      "seed": 20107,
+      "event": "collision",
+      "tick": 78,
+      "value": -0.071
+    },
+    {
+      "seed": 20108,
+      "event": "collision",
+      "tick": 36,
+      "value": -0.017
+    },
+    {
+      "seed": 20118,
+      "event": "near_miss",
+      "tick": 98,
+      "value": 0.182
+    },
+    {
+      "seed": 20121,
+      "event": "near_miss",
+      "tick": 87,
+      "value": 0.057
+    },
+    {
+      "seed": 20122,
+      "event": "near_miss",
+      "tick": 61,
+      "value": 0.195
+    },
+    {
+      "seed": 20123,
+      "event": "near_miss",
+      "tick": 110,
+      "value": 0.287
+    },
+    {
+      "seed": 20124,
+      "event": "near_miss",
+      "tick": 199,
+      "value": 0.05
+    },
+    {
+      "seed": 20125,
+      "event": "near_miss",
+      "tick": 40,
+      "value": 0.18
+    },
+    {
+      "seed": 20126,
+      "event": "near_miss",
+      "tick": 106,
+      "value": 0.05
+    },
+    {
+      "seed": 20132,
+      "event": "near_miss",
+      "tick": 164,
+      "value": 0.051
+    },
+    {
+      "seed": 20136,
+      "event": "collision",
+      "tick": 58,
+      "value": -0.075
+    },
+    {
+      "seed": 20137,
+      "event": "near_miss",
+      "tick": 115,
+      "value": 0.05
+    },
+    {
+      "seed": 20139,
+      "event": "near_miss",
+      "tick": 137,
+      "value": 0.05
+    },
+    {
+      "seed": 20141,
+      "event": "near_miss",
+      "tick": 95,
+      "value": 0.263
+    },
+    {
+      "seed": 20145,
+      "event": "near_miss",
+      "tick": 116,
+      "value": 0.21
+    },
+    {
+      "seed": 20146,
+      "event": "near_miss",
+      "tick": 126,
+      "value": 0.246
+    },
+    {
+      "seed": 20147,
+      "event": "near_miss",
+      "tick": 67,
+      "value": 0.05
+    },
+    {
+      "seed": 20149,
+      "event": "near_miss",
+      "tick": 155,
+      "value": 0.118
+    },
+    {
+      "seed": 20152,
+      "event": "near_miss",
+      "tick": 46,
+      "value": 0.038
+    },
+    {
+      "seed": 20157,
+      "event": "near_miss",
+      "tick": 116,
+      "value": 0.097
+    },
+    {
+      "seed": 20158,
+      "event": "near_miss",
+      "tick": 135,
+      "value": 0.05
+    },
+    {
+      "seed": 20160,
+      "event": "near_miss",
+      "tick": 109,
+      "value": 0.051
+    },
+    {
+      "seed": 20161,
+      "event": "near_miss",
+      "tick": 57,
+      "value": 0.057
+    },
+    {
+      "seed": 20164,
+      "event": "near_miss",
+      "tick": 42,
+      "value": 0.177
+    },
+    {
+      "seed": 20165,
+      "event": "collision",
+      "tick": 104,
+      "value": -0.006
+    },
+    {
+      "seed": 20166,
+      "event": "near_miss",
+      "tick": 75,
+      "value": 0.12
+    },
+    {
+      "seed": 20168,
+      "event": "collision",
+      "tick": 93,
+      "value": -0.006
+    },
+    {
+      "seed": 20169,
+      "event": "near_miss",
+      "tick": 74,
+      "value": 0.05
+    },
+    {
+      "seed": 20170,
+      "event": "near_miss",
+      "tick": 39,
+      "value": 0.085
+    },
+    {
+      "seed": 20171,
+      "event": "near_miss",
+      "tick": 56,
+      "value": 0.281
+    },
+    {
+      "seed": 20175,
+      "event": "collision",
+      "tick": 128,
+      "value": -0.001
+    },
+    {
+      "seed": 20177,
+      "event": "collision",
+      "tick": 120,
+      "value": -0.023
+    },
+    {
+      "seed": 20179,
+      "event": "near_miss",
+      "tick": 131,
+      "value": 0.178
+    },
+    {
+      "seed": 20186,
+      "event": "near_miss",
+      "tick": 68,
+      "value": 0.052
+    },
+    {
+      "seed": 20188,
+      "event": "near_miss",
+      "tick": 30,
+      "value": 0.005
+    },
+    {
+      "seed": 20192,
+      "event": "near_miss",
+      "tick": 95,
+      "value": 0.051
+    },
+    {
+      "seed": 20193,
+      "event": "near_miss",
+      "tick": 124,
+      "value": 0.279
+    },
+    {
+      "seed": 20198,
+      "event": "near_miss",
+      "tick": 42,
+      "value": 0.05
+    }
+  ]
+}

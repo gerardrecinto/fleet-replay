@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fleet-replay</title>
+<style>
+  :root { --ink:#1d2330; --mute:#5b6577; --line:#d9dde5; --cv:#c4510a; --model:#1b6ca8; --bg:#fafbfc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:980px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h2 { font-size:18px; margin:34px 0 8px; }
+  p { margin:8px 0; }
+  .sub { color:var(--mute); margin-bottom:20px; }
+  .row { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
+  canvas { background:#fff; border:1px solid var(--line); border-radius:6px; max-width:100%; height:auto; }
+  .side { flex:1; min-width:260px; }
+  .key span { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  .controls { display:flex; gap:10px; align-items:center; margin:12px 0; flex-wrap:wrap; }
+  button { font:inherit; padding:5px 14px; border:1px solid var(--ink); background:#fff; border-radius:6px; cursor:pointer; }
+  input[type=range] { flex:1; min-width:140px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:6px 0 4px; }
+  th,td { text-align:right; padding:5px 8px; border-bottom:1px solid var(--line); }
+  th:first-child,td:first-child { text-align:left; }
+  .mono { font-family:ui-monospace,Menlo,monospace; font-size:13px; }
+  .note { color:var(--mute); font-size:14px; }
+  a { color:var(--model); }
+</style>
+</head>
+<body>
+<main>
+  <h1>fleet-replay</h1>
+  <p class="sub">Mine robot run logs for near misses and collisions, replay them through a C++ planner, and check a learned pedestrian predictor against constant velocity before it ships.</p>
+
+  <div class="row">
+    <canvas id="c" width="560" height="560" aria-label="Top-down replay of one logged run, with both predictors"></canvas>
+    <div class="side">
+      <p class="key"><span style="background:var(--cv)"></span>robot driven with constant velocity prediction<br>
+      <span style="background:var(--model)"></span>same world, same start, learned prediction<br>
+      <span style="background:#6b7280"></span>pedestrians (replayed from the log, they do not react to the robot)</p>
+      <p id="status" class="mono"></p>
+      <div class="controls">
+        <button id="play">Play</button>
+        <input id="t" type="range" min="0" value="0" aria-label="time">
+        <label><input id="preds" type="checkbox" checked> show predictions</label>
+      </div>
+      <p class="note" id="why"></p>
+    </div>
+  </div>
+
+  <h2>Results</h2>
+  <p class="note">Collisions out of N closed-loop runs. "Hard cases" are runs mined from the fleet where the baseline had trouble, so the baseline looks worse there by construction. "Fresh worlds" are new seeds nobody mined. Oracle reads the true future from the log, so it is an upper bound, not something a robot has.</p>
+  <div id="tables"></div>
+
+  <h2>The predictor on its own</h2>
+  <div id="pred"></div>
+
+  <h2>What this is not</h2>
+  <p class="note">Synthetic pedestrians and a 20 m arena, not real fleet data. Pedestrians replay from the log, so they never react to the robot. There is no ROS 2, no SLAM and no real robot here. The planner is a plain dynamic window planner; the point is the loop around it: mine, replay, compare, gate. Source and how to run it: <a href="https://github.com/gerardrecinto/fleet-replay">github.com/gerardrecinto/fleet-replay</a>.</p>
+</main>
+<script>
+fetch('data.json').then(r => r.json()).then(d => {
+  const cv = document.getElementById('c'), g = cv.getContext('2d');
+  const S = cv.width / d.arena, T = d.peds.length;
+  const X = x => x * S, Y = y => cv.height - y * S;
+  const slider = document.getElementById('t'); slider.max = T - 1;
+  const orange = '#c4510a', blue = '#1b6ca8';
+  const clip = (run, t) => run.xy[Math.min(t, run.xy.length - 1)];
+
+  function disc(x, y, r, fill, stroke) {
+    g.beginPath(); g.arc(X(x), Y(y), r * S, 0, 7);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1.5; g.stroke(); }
+  }
+  function line(pts, color, dash, w) {
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])));
+    g.strokeStyle = color; g.lineWidth = w || 2; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]);
+  }
+  function draw(t) {
+    g.clearRect(0, 0, cv.width, cv.height);
+    d.obstacles.forEach(o => disc(o[0], o[1], o[2], '#e5e7eb', '#9ca3af'));
+    d.pois.forEach(p => disc(p[0], p[1], 0.35, null, '#cbd5e1'));
+    disc(d.goal[0], d.goal[1], 0.4, null, '#15803d');
+    [[d.cv_run, orange], [d.model_run, blue]].forEach(([run, col]) => line(run.xy.slice(0, t + 1), col, [], 2.5));
+    const a = clip(d.cv_run, t), b = clip(d.model_run, t);
+    const near = i => [a, b].some(r => Math.hypot(d.peds[t][i][0] - r[0], d.peds[t][i][1] - r[1]) < 5);
+    d.peds[t].forEach((p, i) => {
+      if (document.getElementById('preds').checked && near(i)) {
+        line([p].concat(d.cv_pred[t][i]), orange, [4, 3], 1.5);
+        line([p].concat(d.model_pred[t][i]), blue, [], 1.5);
+      }
+      disc(p[0], p[1], d.ped_r, '#6b7280');
+    });
+    disc(a[0], a[1], d.robot_r, orange); disc(b[0], b[1], d.robot_r, blue);
+    [[d.cv_run, a], [d.model_run, b]].forEach(([run, p]) => {
+      if (run.outcome === 'collision' && t >= run.xy.length - 1) { disc(p[0], p[1], d.robot_r + d.ped_r, null, '#b91c1c'); }
+    });
+    const st = run => t >= run.xy.length - 1 ? run.outcome : 'driving';
+    document.getElementById('status').textContent =
+      't = ' + (t * d.dt).toFixed(1) + ' s   constant velocity: ' + st(d.cv_run) + '   learned: ' + st(d.model_run);
+  }
+  slider.oninput = () => draw(+slider.value);
+  document.getElementById('preds').onchange = () => draw(+slider.value);
+  let timer = null; const btn = document.getElementById('play');
+  btn.onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; btn.textContent = 'Play'; return; }
+    if (+slider.value >= T - 1) slider.value = 0;
+    btn.textContent = 'Pause';
+    timer = setInterval(() => {
+      if (+slider.value >= T - 1) { btn.onclick(); return; }
+      slider.value = +slider.value + 1; draw(+slider.value);
+    }, 50);
+  };
+  draw(0);
+
+  const f = d.flips, tot = f.fixed + f.broke + f.same;
+  document.getElementById('why').textContent =
+    'World ' + d.seed + ' (a ' + d.event.replace('_', ' ') + ' in the fleet run). Dashed orange and solid blue lines are what each predictor expects the nearby pedestrians to do over the next 1.6 s. This case was picked because constant velocity collides and the learned predictor does not. Over all ' + tot + ' mined cases the learned predictor fixed ' + f.fixed + ' collisions and caused ' + f.broke + ' new ones.';
+
+  const row = (n, s) => `<tr><td>${n}</td><td>${s.collisions}</td><td>${s.reached}</td><td>${s.timeouts}</td><td>${s.p10_min_clear_m}</td><td>${(s.mean_ticks * d.dt).toFixed(1)}</td></tr>`;
+  const table = (title, set) => `<p><b>${title}</b> (${set.cv.n} runs)</p><table><tr><th>predictor</th><th>collisions</th><th>reached</th><th>timeouts</th><th>p10 min clearance (m)</th><th>mean time (s)</th></tr>` +
+    row('constant velocity', set.cv) + row('learned (fp32 ONNX)', set.model) + row('learned (int8 ONNX)', set.int8) + row('oracle (upper bound)', set.oracle) + '</table>';
+  document.getElementById('tables').innerHTML = table('Fresh worlds', d.replay.fresh_worlds) + table('Mined hard cases', d.replay.hard_cases);
+
+  const p = d.predictor, e = p.export;
+  document.getElementById('pred').innerHTML =
+    `<table><tr><th></th><th>ADE (m)</th><th>FDE (m)</th></tr><tr><td>constant velocity</td><td>${p.cv_ade.toFixed(3)}</td><td>${p.cv_fde.toFixed(3)}</td></tr><tr><td>learned (residual MLP)</td><td>${p.model_ade.toFixed(3)}</td><td>${p.model_fde.toFixed(3)}</td></tr></table>` +
+    `<p class="note">Held-out worlds, ${p.test_samples} windows, predicting 1.6 s ahead. ONNX fp32 matches PyTorch to ${e.fp32_max_abs_diff_vs_torch.toExponential(1)}. int8 is ${(e.int8_bytes / 1024).toFixed(0)} KB against ${(e.fp32_bytes / 1024).toFixed(0)} KB, with a worst-case difference of ${e.int8_max_abs_diff_vs_torch_m.toFixed(2)} m on the residual. Batch of 10 pedestrians on a laptop CPU: ${e.fp32_ms_p50_p99_batch10[0]} ms median fp32, ${e.int8_ms_p50_p99_batch10[0]} ms int8. Timing is from one machine and one run.</p>`;
+});
+</script>
+</body>
+</html>

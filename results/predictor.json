@@ -1,0 +1,22 @@
+{
+  "cv_ade": 0.2045238190211313,
+  "cv_fde": 0.42500526394845806,
+  "export": {
+    "fp32_bytes": 84674,
+    "fp32_max_abs_diff_vs_torch": 8.344650268554688e-07,
+    "fp32_ms_p50_p99_batch10": [
+      0.018,
+      0.028
+    ],
+    "int8_bytes": 25140,
+    "int8_max_abs_diff_vs_torch_m": 0.16197705268859863,
+    "int8_ms_p50_p99_batch10": [
+      0.008,
+      0.021
+    ]
+  },
+  "model_ade": 0.11311234140058989,
+  "model_fde": 0.232098941489572,
+  "test_samples": 22610,
+  "train_samples": 93480
+}

@@ -1,0 +1,78 @@
+{
+  "fresh_worlds": {
+    "cv": {
+      "collisions": 28,
+      "mean_min_clear_m": 0.734,
+      "mean_ticks": 153.4,
+      "n": 300,
+      "p10_min_clear_m": 0.006,
+      "reached": 270,
+      "timeouts": 2
+    },
+    "int8": {
+      "collisions": 13,
+      "mean_min_clear_m": 0.737,
+      "mean_ticks": 158.5,
+      "n": 300,
+      "p10_min_clear_m": 0.042,
+      "reached": 285,
+      "timeouts": 2
+    },
+    "model": {
+      "collisions": 10,
+      "mean_min_clear_m": 0.737,
+      "mean_ticks": 157.4,
+      "n": 300,
+      "p10_min_clear_m": 0.047,
+      "reached": 289,
+      "timeouts": 1
+    },
+    "oracle": {
+      "collisions": 4,
+      "mean_min_clear_m": 0.741,
+      "mean_ticks": 157.9,
+      "n": 300,
+      "p10_min_clear_m": 0.05,
+      "reached": 294,
+      "timeouts": 2
+    }
+  },
+  "hard_cases": {
+    "cv": {
+      "collisions": 19,
+      "mean_min_clear_m": 0.092,
+      "mean_ticks": 163.4,
+      "n": 86,
+      "p10_min_clear_m": -0.015,
+      "reached": 65,
+      "timeouts": 2
+    },
+    "int8": {
+      "collisions": 10,
+      "mean_min_clear_m": 0.11,
+      "mean_ticks": 174.8,
+      "n": 86,
+      "p10_min_clear_m": 0.005,
+      "reached": 74,
+      "timeouts": 2
+    },
+    "model": {
+      "collisions": 10,
+      "mean_min_clear_m": 0.113,
+      "mean_ticks": 174.5,
+      "n": 86,
+      "p10_min_clear_m": 0.001,
+      "reached": 74,
+      "timeouts": 2
+    },
+    "oracle": {
+      "collisions": 3,
+      "mean_min_clear_m": 0.153,
+      "mean_ticks": 175.3,
+      "n": 86,
+      "p10_min_clear_m": 0.049,
+      "reached": 81,
+      "timeouts": 2
+    }
+  }
+}
